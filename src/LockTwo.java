@@ -2,7 +2,9 @@ public class LockTwo implements Lock {
     private int victim;
     @Override
     public void lock () {
-
+        int i = getThreadId();
+        victim = i;
+        while(victim == i){}
     }
     @Override
     public void unlock() {

@@ -10,6 +10,23 @@ class Worker implements Runnable {
         this.counter = counter;
     }
     public void run() {
+        for (int i = 0; i<5; i++){
+            System.out.println("Calling lock now");
+            lock.lock();
+            successCount++;
+            counter.increment();
+            System.out.println("Lock success");
+            System.out.println("Calling unlock now, leaving critical section");
+            try {
+                    Thread.sleep(100);  // Simulate work
+                } catch (InterruptedException e) {}
+            lock.unlock();
+            try {
+                    Thread.sleep(100);  // Simulate work
+                } catch (InterruptedException e) {}
+            System.out.println("Unlock success");
+            
+        }
         /*call lock maybe 5 times in a loop with proper print statements 
         to guide us when testing. increment the counter and success if 
         it works. Print "trying to unlock or something" first then unlock
